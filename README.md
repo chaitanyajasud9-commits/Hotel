@@ -46,6 +46,8 @@ git switch -c jane-doe-fix-order-status
 
 Open a pull request from the contribution branch to `main`. Include a summary and test results. A pull request must pass the **Validate branch name** check and receive at least one approval from someone other than its author before it is merged. Resolve review conversations before merging.
 
+The repository-wide `.github/CODEOWNERS` file requests review from the listed code owners. Enable **Require review from Code Owners** in the `main` branch protection rule to make a code-owner approval mandatory.
+
 To enforce review and merge requirements, configure a branch protection rule for `main` in **Settings → Branches**:
 
 - Require a pull request before merging and at least one approval.
