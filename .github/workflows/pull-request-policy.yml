@@ -1,0 +1,22 @@
+name: Pull request policy
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  branch-name:
+    name: Validate branch name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check contributor-message format
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [[ ! "$HEAD_REF" =~ ^[a-z0-9]+(-[a-z0-9]+)+$ ]]; then
+            echo "Branch '$HEAD_REF' must use <contributor-name>-<short-message> with lowercase letters, numbers, and hyphens."
+            exit 1
+          fi

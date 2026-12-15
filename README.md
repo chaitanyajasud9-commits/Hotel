@@ -32,6 +32,28 @@ Restaurant owners, restaurant admins, managers, and SuperAdmins can also choose 
 
 The branch override directory is runtime data and is excluded from Git. File-based overrides are suitable for a single API instance with persistent disk; multi-instance deployments need shared storage or a database-backed localization store. Public customer-page labels are read through `/api/customer/public/{DataSpace}/localization/{locale}/{page}` after the API verifies that the branch is active.
 
+## Contributing
+
+Create each contribution from the latest `main` on a separate branch. Do not commit directly to `main`.
+
+Branch names must follow `<contributor-name>-<short-message>`, using lowercase letters, numbers, and hyphens only. Replace spaces with hyphens; do not include spaces. For example, `jane-doe-fix-order-status`. The pull request policy workflow checks branch names for pull requests targeting `main`.
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git switch -c jane-doe-fix-order-status
+```
+
+Open a pull request from the contribution branch to `main`. Include a summary and test results. A pull request must pass the **Validate branch name** check and receive at least one approval from someone other than its author before it is merged. Resolve review conversations before merging.
+
+To enforce review and merge requirements, configure a branch protection rule for `main` in **Settings → Branches**:
+
+- Require a pull request before merging and at least one approval.
+- Dismiss stale approvals when new commits are pushed.
+- Require the **Validate branch name** status check.
+- Require conversations to be resolved before merging.
+- Prevent bypassing the rule, force pushes, and branch deletion.
+
 ## Configuration
 
 See `.env.example` and [`database/README.md`](database/README.md). In production, set `COOKIE_SECURE=true`, use a long random JWT key, configure SMTP for password reset delivery, and use TLS for SQL Server.
